@@ -25,10 +25,16 @@ interface ImportMetaEnv {
     readonly VITE_HOME_PATH: string
     /** wx小程序appid */
     readonly VITE_MP_WX_APPID: string
-    /** 开发环境服务器网址（小程序开发版、体验版用到） 默认:http://xxx.com */
-    readonly VITE_DEV_SERVER_URL: string
-    /** 生产环境服务器网址（小程序体验版、线上版用到） 默认:http://xxx.com */
-    readonly VITE_PROD_SERVER_URL: string
+    /** 开发环境上传文件访问源（小程序开发版、体验版用到） 默认:https://app1-static.example.com */
+    readonly VITE_DEV_UPLOADS_ORIGIN: string
+    /** 生产环境上传文件访问源（小程序体验版、线上版用到） 默认:https://app1-static.example.com */
+    readonly VITE_PROD_UPLOADS_ORIGIN: string
+    /** 静态资源访问源 默认:空 示例: https://cdn.example.com */
+    readonly VITE_ASSETS_ORIGIN: string
+    /** 开发环境接口请求访问源（小程序开发版、体验版用到） 默认:http://xxx.com */
+    readonly VITE_DEV_API_ORIGIN: string
+    /** 生产环境接口请求访问源（小程序体验版、线上版用到） 默认:http://xxx.com */
+    readonly VITE_PROD_API_ORIGIN: string
     /** 接口请求基础路径 默认:/test.aspx */
     readonly VITE_API_BASE_PATH: string
     /**

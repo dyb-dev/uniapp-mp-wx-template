@@ -4,7 +4,7 @@
 
 import queryString from "query-string"
 
-import { getCurrentServerUrl } from "@/utils"
+import { getCurrentApiOrigin, getCurrentUploadsOrigin } from "@/utils"
 
 /**
  * FUN: 获取基础 URL（去除查询参数）
@@ -93,22 +93,24 @@ export const mergeUrlQuery = (
  */
 export const isAbsoluteUrl = (path: string): boolean => /^(https?:\/\/|:\/\/|[a-zA-Z0-9.-]+:\d+|:\d+)/.test(path)
 
-/** 相对路径转换为绝对路径的选项 */
-interface IToAbsoluteUrlOptions {
-    /** 相对 URL 路径 */
+/** 相对路径转换为绝对路径 选项 */
+export interface IToAbsoluteUrlOptions {
+    /** 相对路径 */
     relativePath: string
-    /**
-     * 网址的协议、域名、端口号组成的字符串 默认: `getCurrentServerUrl()`
-     */
+    /** URL 访问源 */
     urlOrigin?: string
-    /** 基础路径 默认: '' */
+    /** 基础路径 */
     basePath?: string
-    /** 版本号 默认: `__PROJECT_INFO__.version` */
+    /**
+     * 版本号
+     *
+     * @default __PROJECT_INFO__.version
+     */
     version?: string
 }
 
 /**
- * FUN: 将相对 Url 路径转换为绝对 Url 路径
+ * FUN: 相对路径转换为绝对路径
  *
  * @author dyb-dev
  * @date 15/10/2024/  11:43:52
@@ -117,17 +119,16 @@ interface IToAbsoluteUrlOptions {
  */
 export const toAbsoluteUrl = (options: IToAbsoluteUrlOptions): string => {
 
-    const { relativePath, urlOrigin = getCurrentServerUrl(), basePath = "", version = __PROJECT_INFO__.version } = options
+    const { relativePath, urlOrigin, basePath, version = __PROJECT_INFO__.version } = options
 
-    if (!relativePath || typeof relativePath !== "string" || isAbsoluteUrl(relativePath)) {
+    if (typeof relativePath !== "string" || isAbsoluteUrl(relativePath)) {
 
-        console.error("toAbsoluteUrl() relativePath:", relativePath)
         return relativePath
 
     }
 
-    const _urlOrigin = trimUrlSlashes(urlOrigin)
-    const _basePath = trimUrlSlashes(basePath)
+    const _urlOrigin = urlOrigin && trimUrlSlashes(urlOrigin)
+    const _basePath = basePath && trimUrlSlashes(basePath)
     const _relativePath = trimUrlSlashes(relativePath)
 
     let _url = [_urlOrigin, _basePath, _relativePath].filter(Boolean).join("/")
@@ -147,6 +148,34 @@ export const toAbsoluteUrl = (options: IToAbsoluteUrlOptions): string => {
     return _url
 
 }
+
+/**
+ * FUN: 静态资源相对路径转化为绝对路径
+ *
+ * @author dyb-dev
+ * @date 28/06/2024/  14:25:30
+ * @param {string} assetsRelativePath - 资源相对路径
+ * @returns {*}  {string} - 资源绝对路径
+ */
+export const toAssetsAbsoluteUrl = (assetsRelativePath: string): string =>
+    toAbsoluteUrl({
+        relativePath: assetsRelativePath,
+        urlOrigin: __PROJECT_INFO__.env.VITE_ASSETS_ORIGIN || getCurrentApiOrigin()
+    })
+
+/**
+ * FUN: 上传文件相对路径转化为绝对路径
+ *
+ * @author dyb-dev
+ * @date 28/06/2024/  14:25:30
+ * @param {string} uploadsRelativePath - 上传文件相对路径
+ * @returns {*}  {string} - 上传文件绝对路径
+ */
+export const toUploadsAbsoluteUrl = (uploadsRelativePath: string): string =>
+    toAbsoluteUrl({
+        relativePath: uploadsRelativePath,
+        urlOrigin: getCurrentUploadsOrigin()
+    })
 
 /**
  * FUN: 根据选项移除 URL 的首尾斜杠

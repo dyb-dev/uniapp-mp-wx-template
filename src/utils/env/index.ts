@@ -67,17 +67,33 @@ export const isEnableDebug = (): boolean => isDevTool() ? true : getSystemInfo()
 export const isDevEnv = (): boolean => __PROJECT_INFO__.env.VITE_USER_NODE_ENV === "development"
 
 /**
- * FUN: 获取当前服务器网址
- * - 小程序开发版和体验版 默认: `VITE_DEV_SERVER_URL`
- * - 小程序正式版 默认: `VITE_PROD_SERVER_URL`
+ * FUN: 获取当前接口请求访问源
+ * - 小程序开发版和体验版 默认: `VITE_DEV_API_ORIGIN`
+ * - 小程序正式版 默认: `VITE_PROD_API_ORIGIN`
  *
  * @author dyb-dev
  * @date 01/11/2024/  20:34:09
- * @returns {*} {string} 当前服务器网址
+ * @returns {*} {string} 当前接口请求访问源
  */
-export const getCurrentServerUrl = (): string => {
+export const getCurrentApiOrigin = (): string => {
 
-    const { VITE_DEV_SERVER_URL, VITE_PROD_SERVER_URL } = __PROJECT_INFO__.env
-    return getEnvVersion() === "release" ? VITE_PROD_SERVER_URL : VITE_DEV_SERVER_URL
+    const { VITE_DEV_API_ORIGIN, VITE_PROD_API_ORIGIN } = __PROJECT_INFO__.env
+    return getEnvVersion() === "release" ? VITE_PROD_API_ORIGIN : VITE_DEV_API_ORIGIN
+
+}
+
+/**
+ * FUN: 获取当前上传文件访问源
+ * - 小程序开发版和体验版 默认: `VITE_DEV_UPLOADS_ORIGIN`
+ * - 小程序正式版 默认: `VITE_PROD_UPLOADS_ORIGIN`
+ *
+ * @author dyb-dev
+ * @date 2026-12-30 22:00:18
+ * @returns {*}  {string} 当前上传文件访问源
+ */
+export const getCurrentUploadsOrigin = (): string => {
+
+    const { VITE_DEV_UPLOADS_ORIGIN, VITE_PROD_UPLOADS_ORIGIN } = __PROJECT_INFO__.env
+    return getEnvVersion() === "release" ? VITE_PROD_UPLOADS_ORIGIN : VITE_DEV_UPLOADS_ORIGIN
 
 }

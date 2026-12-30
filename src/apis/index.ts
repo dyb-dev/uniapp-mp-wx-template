@@ -7,7 +7,7 @@ export * from "./modules"
 
 import { un } from "@uni-helper/uni-network"
 
-import { getCurrentServerUrl, isDevEnv } from "@/utils"
+import { getCurrentApiOrigin, isDevEnv } from "@/utils"
 
 import { setupApiInterceptor } from "./interceptors"
 import { setGlobalTestRequestConfig } from "./request"
@@ -21,7 +21,7 @@ import { setGlobalTestRequestConfig } from "./request"
 export const setupApi = () => {
 
     // 设置请求基础路径
-    un.defaults.baseUrl = getCurrentServerUrl() + __PROJECT_INFO__.env.VITE_API_BASE_PATH
+    un.defaults.baseUrl = getCurrentApiOrigin() + __PROJECT_INFO__.env.VITE_API_BASE_PATH
 
     // 设置接口拦截器
     setupApiInterceptor()
